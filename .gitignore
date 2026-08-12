@@ -181,7 +181,7 @@ xcuserdata
 **/xcshareddata/WorkspaceSettings.xcsettings
 
 ### Venv ###
-venv/
+myenv/
 
 *** Python cache***
 *.pyc  

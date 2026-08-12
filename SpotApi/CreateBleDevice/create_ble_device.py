@@ -28,12 +28,12 @@ def register_esp32():
     register_request.fastPairModelId = mcu_fast_pair_model_id
 
     # Description
-    register_request.description.userDefinedName = "GoogleFindMyTools µC"
+    register_request.description.userDefinedName = "MAJORE M-ONE AIO (0002)"
     register_request.description.deviceType = SpotDeviceType.DEVICE_TYPE_BEACON
 
     # Device Components Information
     component_information = DeviceComponentInformation()
-    component_information.imageUrl = "https://docs.espressif.com/projects/esp-idf/en/v4.3/esp32/_images/esp32-DevKitM-1-isometric.png"
+    component_information.imageUrl = "https://i.ibb.co.com/d4mMgGX6/ec7933f92254d218bff972f0af6643b5-removebg-preview.png"
     register_request.description.deviceComponentsInformation.append(component_information)
 
     # Capabilities
@@ -69,8 +69,8 @@ def register_esp32():
         time_counter += ROTATION_PERIOD
 
     # General
-    register_request.manufacturerName = "GoogleFindMyTools"
-    register_request.modelName = "µC"
+    register_request.manufacturerName = "PT MAJORE INDO TEKNIK"
+    register_request.modelName = "© 2026 PT MAJORE INDO TEKNIK - MAJORE M-ONE AIO"
 
     ownerKeys = FMDNOwnerOperations()
     ownerKeys.generate_keys(identity_key=eik)

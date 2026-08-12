@@ -26,7 +26,7 @@
 #endif
 
 // This is the advertisement key / EID. Change it to your own EID.
-const char *eid_string = "INSERT_YOUR_ADVERTISEMENT_KEY_HERE";
+const char *eid_string = "b961f3c9f8c2de1d7241f2d23a851874a0854bc4"; // 20 bytes in hex (40 characters)
 
 // Find My Device Network (FMDN) advertisement
 // Octet 	Value 	        Description

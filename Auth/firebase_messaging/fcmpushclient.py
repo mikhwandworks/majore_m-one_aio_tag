@@ -69,6 +69,20 @@ from .proto.mcs_pb2 import (  # pylint: disable=no-name-in-module
 
 _logger = logging.getLogger(__name__)
 
+
+def _urlsafe_b64decode_padded(value: str) -> bytes:
+    padding = (-len(value)) % 4
+    return urlsafe_b64decode((value + ("=" * padding)).encode("ascii"))
+
+
+def _header_b64_value(value: str, prefix: str) -> str:
+    if not value.startswith(prefix):
+        raise RuntimeError(f"expected {prefix} header value")
+    token = value[len(prefix) :].strip()
+    token = token.split(";", 1)[0]
+    token = token.split(",", 1)[0]
+    return token.strip()
+
 OnNotificationCallable = Callable[[dict[str, Any], str, Any], None]
 CredentialsUpdatedCallable = Callable[[dict[str, Any]], None]
 
@@ -402,12 +416,12 @@ class FcmPushClient:  # pylint:disable=too-many-instance-attributes
         salt_str: str,
         raw_data: bytes,
     ) -> bytes:
-        crypto_key = urlsafe_b64decode(crypto_key_str.encode("ascii"))
-        salt = urlsafe_b64decode(salt_str.encode("ascii"))
+        crypto_key = _urlsafe_b64decode_padded(crypto_key_str)
+        salt = _urlsafe_b64decode_padded(salt_str)
         der_data_str = credentials["keys"]["private"]
-        der_data = urlsafe_b64decode(der_data_str.encode("ascii") + b"========")
+        der_data = _urlsafe_b64decode_padded(der_data_str)
         secret_str = credentials["keys"]["secret"]
-        secret = urlsafe_b64decode(secret_str.encode("ascii") + b"========")
+        secret = _urlsafe_b64decode_padded(secret_str)
         privkey = load_der_private_key(
             der_data, password=None, backend=default_backend()
         )
@@ -449,8 +463,8 @@ class FcmPushClient:  # pylint:disable=too-many-instance-attributes
         ):
             # The deleted_messages message does not contain data.
             return
-        crypto_key = self._app_data_by_key(msg, "crypto-key")[3:]  # strip dh=
-        salt = self._app_data_by_key(msg, "encryption")[5:]  # strip salt=
+        crypto_key = _header_b64_value(self._app_data_by_key(msg, "crypto-key"), "dh=")
+        salt = _header_b64_value(self._app_data_by_key(msg, "encryption"), "salt=")
         subtype = self._app_data_by_key(msg, "subtype")
         if TYPE_CHECKING:
             assert self.credentials
